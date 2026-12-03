@@ -142,8 +142,7 @@
     contrast(1.03)
     sepia(0.28)
     saturate(1.36)
-    hue-rotate(-8deg)
-    drop-shadow(0 8px 24px rgba(0, 0, 0, 0.16));
+    hue-rotate(-8deg);
   pointer-events: none;
   user-select: none;
 }
@@ -255,13 +254,9 @@
   }
 }
 
-/* Apply will-change only on desktop (non-touch) for GSAP parallax elements */
+/* Apply will-change only to actively scrubbed clouds on desktop */
 @media (hover: hover) {
-  .cloud-wrapper,
-  .projects-bg,
-  .next-section-bg,
-  .projects-atmosphere,
-  .next-section-atmosphere {
+  .cloud-wrapper {
     will-change: transform;
   }
 }
@@ -359,9 +354,7 @@
 
 .featured-card {
   position: relative;
-  background: rgba(16, 15, 14, 0.75);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(16, 15, 14, 0.9);
   border: 1px solid rgba(232, 224, 206, 0.1);
   border-radius: 24px;
   padding: clamp(28px, 4vw, 44px);
@@ -765,9 +758,7 @@
 .work-card {
   position: relative;
   overflow: hidden;
-  background: rgba(16, 15, 14, 0.72);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(16, 15, 14, 0.88);
   border: 1px solid rgba(232, 224, 206, 0.09);
   border-radius: 20px;
   cursor: pointer;
@@ -1006,12 +997,10 @@
   font-weight: 600;
   letter-spacing: 0.12em;
   color: rgba(232, 224, 206, 0.85);
-  background: rgba(13, 13, 13, 0.8);
+  background: rgba(13, 13, 13, 0.88);
   border: 1px solid rgba(255, 255, 255, 0.15);
   padding: 4px 12px;
   border-radius: 100px;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
 }
 
@@ -1646,8 +1635,6 @@
   width: clamp(380px, 50vw, 800px);
   height: clamp(300px, 45vh, 650px);
   background: radial-gradient(ellipse at center, rgba(200, 169, 110, 0.055) 0%, rgba(138, 92, 42, 0.02) 50%, transparent 72%);
-  filter: blur(80px);
-  transform: translateZ(0);
 }
 
 .contact-fog {
@@ -1658,7 +1645,6 @@
   pointer-events: none;
   opacity: 0.22;
   mix-blend-mode: screen;
-  filter: blur(1.5px);
   mask-image: radial-gradient(ellipse 65% 65% at 75% 75%, black 25%, transparent 75%);
   -webkit-mask-image: radial-gradient(ellipse 65% 65% at 75% 75%, black 25%, transparent 75%);
 }
@@ -1806,13 +1792,11 @@
 
 /* Right Column: Editorial Form Card */
 .contact-form-card {
-  background: rgba(18, 17, 16, 0.72);
+  background: rgba(18, 17, 16, 0.9);
   border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: 24px;
   padding: clamp(28px, 4vw, 44px);
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5), 0 0 40px rgba(0, 0, 0, 0.25);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
   transition: border-color 0.4s ease;
 }
 

@@ -1,4 +1,4 @@
-﻿function initContactForm() {
+function initContactForm() {
   const form = document.getElementById('contact-form');
   const successMsg = document.getElementById('form-success');
   const submitBtn = form?.querySelector('.btn-form-submit');
@@ -137,8 +137,9 @@ function initCustomCursor() {
   const triggerRipple = () => {
     if (rippleEl) {
       rippleEl.classList.remove('is-active');
-      void rippleEl.offsetWidth; // trigger reflow
-      rippleEl.classList.add('is-active');
+      requestAnimationFrame(() => {
+        rippleEl.classList.add('is-active');
+      });
     }
   };
 
@@ -149,8 +150,13 @@ function initCustomCursor() {
 
   window.addEventListener('mouseup', () => cursor.classList.remove('is-clicking'), { passive: true });
 
-  // Contextual states via passive mouseover delegation
+  // Contextual states via passive mouseover delegation (cached to avoid redundant classList writes)
+  let lastState = '';
+  let lastText = '';
   const setCursorState = (state, text = '') => {
+    if (state === lastState && text === lastText) return;
+    lastState = state;
+    lastText = text;
     cursor.classList.remove('is-hovering', 'is-view', 'is-look', 'is-drag', 'is-copy', 'is-visit', 'is-secret', 'is-close', 'has-badge');
     if (state) cursor.classList.add(state);
     if (text) {

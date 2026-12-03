@@ -64,20 +64,15 @@ document.addEventListener('click', (e) => {
   closeMobileMenu();
 });
 
-function updateScrollUi() {
-  if (mainNav) {
-    const currentScroll = window.scrollY;
-    if (currentScroll > 40) {
-      mainNav.classList.add('scrolled');
-    } else {
-      mainNav.classList.remove('scrolled');
-    }
-  }
+let cachedScrollDocHeight = 0;
+function refreshDocHeight() {
+  cachedScrollDocHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
 }
-
-window.addEventListener('scroll', updateScrollUi, { passive: true });
+window.addEventListener('resize', refreshDocHeight, { passive: true });
+window.addEventListener('load', refreshDocHeight, { passive: true });
 
 if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+  ScrollTrigger.config({ limitCallbacks: true, ignoreMobileResize: true });
 
   if (prefersReducedMotion) {
     gsap.set('[data-reveal], .reveal, .featured-card, .work-card, .cert-card, .coding-badge-card, .footer-giant-wordmark, .footer-intro-block, .footer-nav-col, .footer-meta-row', {
@@ -121,8 +116,9 @@ if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
   }
 
   const isMobile = window.matchMedia('(max-width: 768px)').matches;
+  const isLiteMode = document.body.classList.contains('lite-mode');
 
-  if (!prefersReducedMotion) {
+  if (!prefersReducedMotion && !isLiteMode) {
     gsap.to('.cloud-left', {
       y: isMobile ? -55 : -110,
       x: isMobile ? -20 : -45,
@@ -131,8 +127,7 @@ if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
         trigger: '#hero',
         start: 'top top',
         end: 'bottom top',
-        scrub: 1,
-        invalidateOnRefresh: true
+        scrub: 1
       }
     });
 
@@ -144,8 +139,7 @@ if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
         trigger: '#hero',
         start: 'top top',
         end: 'bottom top',
-        scrub: 1,
-        invalidateOnRefresh: true
+        scrub: 1
       }
     });
 
@@ -156,8 +150,7 @@ if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
         trigger: '.projects-section, .next-section',
         start: 'top bottom',
         end: 'bottom top',
-        scrub: 1,
-        invalidateOnRefresh: true
+        scrub: 1
       }
     });
 
@@ -339,17 +332,19 @@ if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
     );
 
   if (!prefersReducedMotion) {
-    gsap.to('.contact-fog-img', {
-      y: -50,
-      x: 30,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: '#contact',
-        start: 'top bottom',
-        end: 'bottom top',
-        scrub: 1.2
-      }
-    });
+    if (!document.body.classList.contains('lite-mode')) {
+      gsap.to('.contact-fog-img', {
+        y: -50,
+        x: 30,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '#contact',
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: 1.2
+        }
+      });
+    }
 
     const footerTl = gsap.timeline({
       scrollTrigger: {
@@ -515,12 +510,10 @@ if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
   revealEls.forEach((el) => revealObserver.observe(el));
 }
 
-/* ── BACK TO TOP BUTTON ── */
-(function initBackToTop() {
+/* ── UNIFIED rAF-THROTTLED SCROLL UI (NAV + BACK TO TOP) ── */
+(function initScrollUi() {
   const btn = document.getElementById('back-to-top');
-  if (!btn) return;
-
-  const circle = btn.querySelector('.progress-ring__circle');
+  const circle = btn ? btn.querySelector('.progress-ring__circle') : null;
   const radius = circle ? parseFloat(circle.getAttribute('r')) : 21;
   const circumference = 2 * Math.PI * radius; // ~132
 
@@ -529,27 +522,37 @@ if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
     circle.style.strokeDashoffset = circumference;
   }
 
-  function updateBtn() {
-    const scrollTop = window.scrollY || document.documentElement.scrollTop;
-    const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-    const progress = docHeight > 0 ? scrollTop / docHeight : 0;
+  refreshDocHeight();
 
-    // Show/hide button after 400px
-    if (scrollTop > 400) {
-      btn.classList.add('visible');
-    } else {
-      btn.classList.remove('visible');
+  let scrollTicking = false;
+  function updateOnFrame() {
+    scrollTicking = false;
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+
+    if (mainNav) {
+      mainNav.classList.toggle('scrolled', scrollTop > 40);
     }
 
-    // Update ring progress
-    if (circle) {
-      circle.style.strokeDashoffset = circumference * (1 - progress);
+    if (btn) {
+      btn.classList.toggle('visible', scrollTop > 400);
+      if (circle) {
+        if (!cachedScrollDocHeight) refreshDocHeight();
+        const progress = cachedScrollDocHeight > 0 ? Math.min(1, Math.max(0, scrollTop / cachedScrollDocHeight)) : 0;
+        circle.style.strokeDashoffset = circumference * (1 - progress);
+      }
     }
   }
 
-  window.addEventListener('scroll', updateBtn, { passive: true });
+  window.addEventListener('scroll', () => {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      requestAnimationFrame(updateOnFrame);
+    }
+  }, { passive: true });
 
-  btn.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
+  if (btn) {
+    btn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
 })();

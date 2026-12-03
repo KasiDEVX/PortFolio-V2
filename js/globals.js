@@ -3,7 +3,8 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
 // Automatic hardware/memory capability detection for high-performance Lite Mode
 if (typeof navigator !== 'undefined') {
   if ((navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) ||
-      (navigator.deviceMemory && navigator.deviceMemory <= 4)) {
+      (navigator.deviceMemory && navigator.deviceMemory <= 4) ||
+      (navigator.connection && navigator.connection.saveData)) {
     document.body.classList.add('lite-mode');
   }
 }
@@ -40,10 +41,32 @@ function initHeroVideo() {
 
   attemptPlay();
 
+  // Pause hero video when scrolled out of view to free GPU/CPU video decoding
+  const heroSection = document.getElementById('hero');
+  if (heroSection && 'IntersectionObserver' in window) {
+    const videoObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          heroVideo.play().catch(() => {});
+        } else if (!heroVideo.paused) {
+          heroVideo.pause();
+        }
+      });
+    }, { threshold: 0.05 });
+    videoObserver.observe(heroSection);
+  }
+
   if (!prefersReducedMotion && typeof gsap !== 'undefined') {
     gsap.fromTo(heroVideo,
       { scale: 1.06, opacity: 0.8 },
-      { scale: 1.0, opacity: 1, duration: 2.8, ease: 'power2.out', delay: 0.2 }
+      {
+        scale: 1.0,
+        opacity: 1,
+        duration: 2.8,
+        ease: 'power2.out',
+        delay: 0.2,
+        onComplete: () => { heroVideo.style.willChange = 'auto'; }
+      }
     );
   } else {
     heroVideo.style.transform = 'scale(1)';
@@ -84,10 +107,7 @@ function initLoader() {
 
   const finishLoader = () => {
     if (loader && loader.parentNode) loader.remove();
-    if (reveal) {
-      reveal.classList.add('done');
-      reveal.style.display = 'none';
-    }
+    if (reveal && reveal.parentNode) reveal.remove();
     markLoaded();
     if (!document.body.classList.contains('hero-ready')) {
       document.body.classList.add('hero-ready');

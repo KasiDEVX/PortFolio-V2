@@ -251,9 +251,7 @@ body.lite-mode .btn-form-submit {
   align-items: center;
   gap: 8px;
   padding: 6px 14px;
-  background: rgba(12, 13, 16, 0.72);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(12, 13, 16, 0.88);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 100px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.08);
