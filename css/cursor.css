@@ -1,26 +1,11 @@
-.custom-cursor {
-  display: none;
+.custom-cursor,
+.floating-time-pill {
+  display: none !important;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  /* Completely hide Windows / system cursor on fine-pointer desktop devices */
-  *,
-  *::before,
-  *::after,
-  html,
-  body,
-  a,
-  button,
-  input,
-  textarea,
-  select,
-  label,
-  [role="button"] {
-    cursor: none !important;
-  }
-
   .custom-cursor {
-    display: block;
+    display: none !important;
     position: fixed;
     top: 0;
     left: 0;

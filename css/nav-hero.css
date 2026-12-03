@@ -54,12 +54,12 @@ nav.scrolled {
 
 .nav-links a {
   font-family: var(--font-sans);
-  font-size: 0.69rem;
+  font-size: 0.8125rem;
   font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.75);
-  transition: color 0.3s ease;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: rgba(255, 255, 255, 0.78);
+  transition: color 0.25s ease;
   cursor: pointer;
 }
 
@@ -99,14 +99,14 @@ nav.scrolled {
 /* Contact CTA in nav */
 .nav-cta {
   display: inline-block;
-  padding: 7px 18px !important;
-  border-radius: 100px;
-  border: 1px solid rgba(255, 255, 255, 0.25) !important;
-  color: rgba(255, 255, 255, 0.85) !important;
-  font-size: 0.69rem !important;
-  letter-spacing: 0.18em !important;
+  padding: 7px 16px !important;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+  font-size: 0.8125rem !important;
+  letter-spacing: 0.01em !important;
   font-weight: 500 !important;
-  transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease !important;
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease !important;
 }
 
 .nav-cta::after {
@@ -226,21 +226,19 @@ nav.scrolled {
 
 .hero-label {
   font-family: var(--font-sans);
-  font-size: clamp(0.6rem, 1vw, 0.72rem);
+  font-size: clamp(0.75rem, 1.1vw, 0.875rem);
   font-weight: 500;
-  letter-spacing: 0.38em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.9);
+  letter-spacing: 0.06em;
+  color: rgba(232, 224, 206, 0.94);
   margin: 0;
 }
 
 .hero-sublabel {
   font-family: var(--font-sans);
-  font-size: clamp(0.58rem, 0.9vw, 0.68rem);
-  font-weight: 300;
-  letter-spacing: 0.42em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.6);
+  font-size: clamp(0.75rem, 1vw, 0.8125rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: rgba(232, 224, 206, 0.62);
   margin: 0;
 }
 
@@ -297,28 +295,27 @@ nav.scrolled {
   justify-content: center;
 }
 
-/* Primary CTA button — liquid glass pill */
+/* Primary CTA button — crisp warm cream surface */
 .btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 20px 48px;
-  border-radius: 100px;
+  padding: 14px 28px;
+  border-radius: 10px;
   font-family: var(--font-sans);
-  font-size: clamp(0.6rem, 1vw, 0.72rem);
+  font-size: 0.875rem;
   font-weight: 500;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.92);
+  letter-spacing: 0.01em;
+  background: #e8e0ce;
+  color: #0d0d0d;
+  border: 1px solid rgba(232, 224, 206, 0.2);
   text-decoration: none;
   cursor: pointer;
-  transition: transform 0.35s var(--ease-smooth), box-shadow 0.35s var(--ease-smooth), background 0.35s ease;
+  transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
 .btn-primary:hover {
-  transform: scale(1.03);
-  box-shadow: 0 0 30px rgba(255, 255, 255, 0.15), 0 8px 24px rgba(0, 0, 0, 0.3);
-  background: rgba(255, 255, 255, 0.05);
+  background: #f3ede0;
 }
 
 .btn-primary:active {

@@ -1,4 +1,4 @@
-﻿@keyframes about-orb-float {
+@keyframes about-orb-float {
 
   0%,
   100% {
@@ -284,9 +284,7 @@ section:not(#hero):not(#work):not(.projects-section)::before {
   height: 7px;
   border-radius: 50%;
   background: #4ade80;
-  box-shadow: 0 0 10px rgba(74, 222, 128, 0.6);
   display: inline-block;
-  animation: pulse-dot 2.5s infinite ease-in-out;
 }
 
 @keyframes pulse-dot {

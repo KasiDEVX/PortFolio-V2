@@ -222,7 +222,7 @@ function initCustomCursor() {
   }, { passive: true });
 }
 
-initCustomCursor();
+// Native system cursor & quiet UI — custom cursor and floating time pill removed
 
 /* ==================================================
    FLOATING LIVE TIME PILL (Choice B: 0-overhead updater)
@@ -246,7 +246,7 @@ function initLiveTime() {
   setInterval(updateClock, 10000);
 }
 
-initLiveTime();
+// Live time pill removed from fixed chrome
 
 /* ==================================================
    TOP-RIGHT NOTIFICATION TOAST & EMAIL CLIPBOARD

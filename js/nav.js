@@ -86,85 +86,27 @@ if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
     gsap.utils.toArray('[data-reveal]').forEach((el) => {
       if (el.closest('.work-grid') || el.closest('.certs-grid') || el.closest('#contact')) return;
 
-      const direction = el.dataset.reveal;
-      const fromVars = { opacity: 0 };
-
-    if (direction === 'left') fromVars.x = -48;
-    else if (direction === 'right') fromVars.x = 48;
-    else if (direction === 'scale') fromVars.scale = 0.92;
-    else fromVars.y = 48;
-
-    gsap.fromTo(
-      el,
-      fromVars,
-      {
-        opacity: 1,
-        x: 0,
-        y: 0,
-        scale: 1,
-        duration: 1.0,
-        ease: 'power3.out',
-        force3D: true,
-        scrollTrigger: {
-          trigger: el,
-          start: 'top 85%',
-          toggleActions: 'play none none none',
-        },
-      }
-    );
-  });
+      gsap.fromTo(
+        el,
+        { opacity: 0, y: 20 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.65,
+          ease: 'power2.out',
+          force3D: true,
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 85%',
+            toggleActions: 'play none none none',
+          },
+        }
+      );
+    });
   }
 
   const isMobile = window.matchMedia('(max-width: 768px)').matches;
   const isLiteMode = document.body.classList.contains('lite-mode');
-
-  if (!prefersReducedMotion && !isLiteMode) {
-    gsap.to('.cloud-left', {
-      y: isMobile ? -55 : -110,
-      x: isMobile ? -20 : -45,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: '#hero',
-        start: 'top top',
-        end: 'bottom top',
-        scrub: 1
-      }
-    });
-
-    gsap.to('.cloud-right', {
-      y: isMobile ? -50 : -100,
-      x: isMobile ? 20 : 45,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: '#hero',
-        start: 'top top',
-        end: 'bottom top',
-        scrub: 1
-      }
-    });
-
-    gsap.to('.projects-bg, .next-section-bg', {
-      y: isMobile ? -30 : -60,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: '.projects-section, .next-section',
-        start: 'top bottom',
-        end: 'bottom top',
-        scrub: 1
-      }
-    });
-
-    gsap.to('.projects-atmosphere, .next-section-atmosphere', {
-      y: isMobile ? -20 : -40,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: '.projects-section, .next-section',
-        start: 'top bottom',
-        end: 'bottom top',
-        scrub: 0.8
-      }
-    });
-  }
 
   document.querySelectorAll('.featured-card').forEach((card) => {
     const visual = card.querySelector('.featured-image-frame');
@@ -332,20 +274,6 @@ if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
     );
 
   if (!prefersReducedMotion) {
-    if (!document.body.classList.contains('lite-mode')) {
-      gsap.to('.contact-fog-img', {
-        y: -50,
-        x: 30,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '#contact',
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: 1.2
-        }
-      });
-    }
-
     const footerTl = gsap.timeline({
       scrollTrigger: {
         trigger: '.contact-footer-bar',
@@ -371,74 +299,6 @@ if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
         { opacity: 0, y: 14 },
         { opacity: 1, y: 0, duration: 0.65, ease: 'power2.out' }, '-=0.4'
       );
-
-    gsap.fromTo('.footer-giant-wordmark',
-      {
-        yPercent: 78,
-        opacity: 0.2,
-        scale: 0.96
-      },
-      {
-        yPercent: 0,
-        opacity: 1,
-        scale: 1,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '.contact-footer-bar',
-          start: 'top 95%',
-          end: 'bottom bottom',
-          scrub: 1.3,
-          invalidateOnRefresh: true
-        }
-      }
-    );
-
-    gsap.fromTo('.footer-top-grid',
-      { y: 32 },
-      {
-        y: 0,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '.contact-footer-bar',
-          start: 'top 95%',
-          end: 'center bottom',
-          scrub: 1.1,
-          invalidateOnRefresh: true
-        }
-      }
-    );
-
-    const footerEl = document.querySelector('.contact-footer-bar');
-    const wordmarkEl = document.querySelector('.footer-giant-wordmark');
-    const isMobileDevice = window.matchMedia('(max-width: 768px)').matches;
-    if (footerEl && wordmarkEl && !isMobileDevice && !document.body.classList.contains('lite-mode')) {
-      let footerRect = null;
-      const qX = gsap.quickTo(wordmarkEl, "x", { duration: 0.8, ease: "power2.out" });
-      const qY = gsap.quickTo(wordmarkEl, "y", { duration: 0.8, ease: "power2.out" });
-
-      footerEl.addEventListener('mouseenter', () => {
-        footerRect = footerEl.getBoundingClientRect();
-      }, { passive: true });
-
-      footerEl.addEventListener('mousemove', (e) => {
-        if (!footerRect) footerRect = footerEl.getBoundingClientRect();
-        if (!footerRect.width || !footerRect.height) return;
-        const xNorm = (e.clientX - footerRect.left) / footerRect.width - 0.5;
-        const yNorm = (e.clientY - footerRect.top) / footerRect.height - 0.5;
-        qX(xNorm * 34);
-        qY(yNorm * 10);
-      }, { passive: true });
-
-      footerEl.addEventListener('mouseleave', () => {
-        footerRect = null;
-        gsap.to(wordmarkEl, {
-          x: 0,
-          y: 0,
-          duration: 1.0,
-          ease: 'power2.out'
-        });
-      });
-    }
   }
 
   if (!prefersReducedMotion) {
