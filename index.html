@@ -5,14 +5,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=GT-P8QDW2FX"></script>
+  <!-- Google tag (gtag.js) — deferred until load so analytics never block FCP/LCP -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-
     gtag('config', 'GT-P8QDW2FX');
+    window.addEventListener('load', function () {
+      var loadGtag = function () {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=GT-P8QDW2FX';
+        document.head.appendChild(s);
+      };
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(loadGtag, { timeout: 2000 });
+      } else {
+        setTimeout(loadGtag, 1200);
+      }
+    }, { once: true });
   </script>
 
   <title>Kasi Vishwanathan — Portfolio 2026</title>
@@ -63,18 +74,13 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://images.higgs.ai">
+  <link rel="preconnect" href="https://db.onlinewebfonts.com" crossorigin>
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
   <link rel="dns-prefetch" href="https://unpkg.com">
-  <link rel="dns-prefetch" href="https://db.onlinewebfonts.com">
 
   <link rel="icon" href="images/icons8-k-100.webp">
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#0d0d0d">
-
-  <!-- Preload critical above-fold cloud images with LCP priority -->
-  <link rel="preload" as="image" href="images/cloud_left_cinematic.webp" type="image/webp" fetchpriority="high">
-  <link rel="preload" as="image" href="images/cloud_right_cinematic.webp" type="image/webp">
 
   <!-- Critical Above-Fold CSS inlined for instant First Contentful Paint (<0.4s) -->
   <style>
@@ -87,11 +93,12 @@
     .loader-word { font-family: system-ui, -apple-system, sans-serif; font-size: 32px; font-weight: 700; letter-spacing: 0.15em; color: #e8e0ce; text-transform: uppercase; }
   </style>
 
-  <!-- Google Fonts with display=swap -->
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@1&family=DM+Sans:wght@400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- Google Fonts loaded asynchronously with display=swap (non-render-blocking) -->
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@1&family=DM+Sans:wght@400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@1&family=DM+Sans:wght@400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"></noscript>
 
   <!-- Production Consolidated Stylesheet (single request, eliminates 10 render-blocking roundtrips) -->
-  <link rel="stylesheet" href="css/bundle.css">
+  <link rel="stylesheet" href="css/bundle.css?v=8">
 
   <!-- Asynchronous Non-Critical Stylesheets (Font Awesome & Decorative Web Fonts) -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'">
@@ -180,9 +187,9 @@
   <section id="hero" aria-label="Hero">
 
 
-    <video class="hero-video" autoplay muted loop playsinline webkit-playsinline preload="metadata" aria-hidden="true">
+    <video class="hero-video" autoplay muted loop playsinline webkit-playsinline preload="none" aria-hidden="true">
       <source
-        src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260611_130946_e6793cc7-6b6f-4035-9852-44290b781ae6.mp4"
+        data-src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260611_130946_e6793cc7-6b6f-4035-9852-44290b781ae6.mp4"
         type="video/mp4">
     </video>
 
@@ -432,17 +439,17 @@
                 </div>
                 <div class="work-title-row">
                   <div class="work-title">Portfolio-v1</div>
-                  <div class="work-links">
-                    <a href="https://kasidevx.github.io/My-portfolio/" target="_blank" rel="noopener"
-                      class="work-live-btn" aria-label="Live Demo" onclick="event.stopPropagation()"><i
-                        class="fas fa-external-link-alt"></i>
-                      Live</a>
-                    <a href="https://github.com/KasiDEVX/My-portfolio" target="_blank" rel="noopener"
-                      class="work-github-link" aria-label="View on GitHub" onclick="event.stopPropagation()"><i
-                        class="fab fa-github"></i></a>
-                  </div>
                 </div>
                 <div class="work-sub">Web • Front-End Portfolio</div>
+                <div class="work-links">
+                  <a href="https://kasidevx.github.io/My-portfolio/" target="_blank" rel="noopener"
+                    class="work-live-btn" aria-label="Live Demo" onclick="event.stopPropagation()"><i
+                      class="fas fa-external-link-alt"></i>
+                    Live Demo</a>
+                  <a href="https://github.com/KasiDEVX/My-portfolio" target="_blank" rel="noopener"
+                    class="work-github-link" aria-label="View on GitHub" onclick="event.stopPropagation()"><i
+                      class="fab fa-github"></i> GitHub</a>
+                </div>
               </div>
             </article>
 
@@ -468,13 +475,14 @@
                 </div>
                 <div class="work-title-row">
                   <div class="work-title">Random Queue Generator</div>
-                  <div class="work-links">
-                    <a href="https://github.com/KasiDEVX/RandomQueueGenerator" target="_blank" rel="noopener"
-                      class="work-github-link" aria-label="View on GitHub" onclick="event.stopPropagation()"><i
-                        class="fab fa-github"></i></a>
-                  </div>
                 </div>
                 <div class="work-sub">Utility • Automation Tool</div>
+                <div class="work-links">
+                  <a href="https://github.com/KasiDEVX/RandomQueueGenerator" target="_blank" rel="noopener"
+                    class="work-github-link" aria-label="View on GitHub" onclick="event.stopPropagation()"><i
+                      class="fab fa-github"></i> GitHub</a>
+                  <span class="work-case-btn"><i class="fas fa-arrow-right"></i> Case Study</span>
+                </div>
               </div>
             </article>
 
@@ -499,13 +507,14 @@
                 </div>
                 <div class="work-title-row">
                   <div class="work-title">GitHub Bot</div>
-                  <div class="work-links">
-                    <a href="https://github.com/KasiDEVX/Github_bot" target="_blank" rel="noopener"
-                      class="work-github-link" aria-label="View on GitHub" onclick="event.stopPropagation()"><i
-                        class="fab fa-github"></i></a>
-                  </div>
                 </div>
                 <div class="work-sub">Automation • Developer Tool</div>
+                <div class="work-links">
+                  <a href="https://github.com/KasiDEVX/Github_bot" target="_blank" rel="noopener"
+                    class="work-github-link" aria-label="View on GitHub" onclick="event.stopPropagation()"><i
+                      class="fab fa-github"></i> GitHub</a>
+                  <span class="work-case-btn"><i class="fas fa-arrow-right"></i> Case Study</span>
+                </div>
               </div>
             </article>
 
@@ -532,11 +541,11 @@
                 </div>
                 <div class="work-title-row">
                   <div class="work-title">CI/CD Poisoning Detector</div>
-                  <div class="work-links">
-                    <span class="work-case-btn"><i class="fas fa-arrow-right"></i> Case Study</span>
-                  </div>
                 </div>
                 <div class="work-sub">Cybersecurity • Pipeline Security</div>
+                <div class="work-links">
+                  <span class="work-case-btn"><i class="fas fa-arrow-right"></i> Case Study</span>
+                </div>
               </div>
             </article>
 
@@ -1549,11 +1558,11 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   
   <!-- Modular JS — load order matches original main.js top-to-bottom -->
-  <script defer src="js/globals.js"></script>
-  <script defer src="js/nav.js"></script>
+  <script defer src="js/globals.js?v=3"></script>
+  <script defer src="js/nav.js?v=2"></script>
   <script defer src="js/modal.js"></script>
   <script defer src="js/lightbox.js"></script>
-  <script defer src="js/contact.js"></script>
+  <script defer src="js/contact.js?v=2"></script>
   <script defer src="js/easter-egg.js"></script>
   <script defer src="js/terminal.js"></script>
   <!-- Noscript: show site content if JS is disabled -->

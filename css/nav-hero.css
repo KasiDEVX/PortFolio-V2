@@ -425,10 +425,10 @@ body.loaded .hero-fade-up {
 @media (max-width: 768px) {
   nav {
     top: 16px;
-    padding: 10px 22px;
+    padding: 6px 16px 6px 20px;
     display: flex;
     align-items: center;
-    gap: 18px;
+    gap: 12px;
   }
 
   .nav-links--left,
@@ -438,12 +438,16 @@ body.loaded .hero-fade-up {
 
   .nav-logo-center {
     margin: 0;
-    width: 22px;
-    height: 22px;
+    width: 24px;
+    height: 24px;
   }
 
   .hamburger {
     display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
     margin-left: 0;
   }
 
@@ -452,22 +456,50 @@ body.loaded .hero-fade-up {
   }
 
   .btn-primary {
-    padding: 18px 40px;
+    padding: 14px 28px;
+    min-height: 48px;
+    font-size: 0.875rem;
   }
 
   .hero-content {
     gap: 0;
+    padding: 0 20px;
   }
 }
 
 @media (max-width: 480px) {
+  .hero-eyebrow {
+    margin-bottom: 20px;
+  }
+
+  .hero-headline-wrap {
+    margin-bottom: 20px;
+  }
+
+  .hero-portfolio {
+    font-size: clamp(2.75rem, 15vw, 4rem);
+  }
+
+  .hero-year {
+    font-size: clamp(2.25rem, 12vw, 3.5rem);
+  }
+
   .hero-tagline {
-    font-size: 0.88rem;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    margin-bottom: 32px;
+  }
+
+  .hero-cta-row {
+    width: 100%;
   }
 
   .btn-primary {
-    padding: 16px 36px;
-    font-size: 0.6rem;
+    padding: 14px 28px;
+    min-height: 48px;
+    font-size: 0.875rem;
+    width: 100%;
+    max-width: 280px;
   }
 }
 

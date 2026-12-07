@@ -12,11 +12,11 @@ const CSS_FILES = [
   'about.css',
   'achievements.css',
   'connect.css',
-  'responsive.css',
   'projects.css',
   'footer.css',
   'cursor.css',
-  'terminal.css'
+  'terminal.css',
+  'responsive.css'
 ];
 
 function minifyCSS(css) {

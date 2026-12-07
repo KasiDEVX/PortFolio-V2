@@ -21,8 +21,14 @@ function initHeroVideo() {
 
   heroVideo.muted = true;
   heroVideo.defaultMuted = true;
+  heroVideo.style.display = 'block';
 
-  const attemptPlay = () => {
+  const loadAndPlay = () => {
+    const source = heroVideo.querySelector('source[data-src]');
+    if (source && !source.getAttribute('src')) {
+      source.setAttribute('src', source.getAttribute('data-src'));
+      heroVideo.load();
+    }
     const playPromise = heroVideo.play();
     if (playPromise !== undefined) {
       playPromise.catch(() => {
@@ -39,7 +45,7 @@ function initHeroVideo() {
     }
   };
 
-  attemptPlay();
+  loadAndPlay();
 
   // Pause hero video when scrolled out of view to free GPU/CPU video decoding
   const heroSection = document.getElementById('hero');
@@ -47,7 +53,9 @@ function initHeroVideo() {
     const videoObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          heroVideo.play().catch(() => {});
+          if (heroVideo.querySelector('source[src]')) {
+            heroVideo.play().catch(() => {});
+          }
         } else if (!heroVideo.paused) {
           heroVideo.pause();
         }
@@ -62,7 +70,7 @@ function initHeroVideo() {
       {
         scale: 1.0,
         opacity: 1,
-        duration: 2.8,
+        duration: 2.2,
         ease: 'power2.out',
         delay: 0.2,
         onComplete: () => { heroVideo.style.willChange = 'auto'; }
@@ -120,7 +128,14 @@ function initLoader() {
   const failSafeReveal = window.setTimeout(() => {
     loader.classList.add('hide');
     finishLoader();
-  }, 8000);
+  }, 4000);
+
+  // Skip splash loader on mobile or lite-mode so LCP renders with 0ms delay
+  if (document.body.classList.contains('lite-mode') || window.matchMedia('(max-width: 768px)').matches) {
+    window.clearTimeout(failSafeReveal);
+    finishLoader();
+    return;
+  }
 
   if (prefersReducedMotion) {
     window.clearTimeout(failSafeReveal);
@@ -289,6 +304,7 @@ function initLoader() {
       finishLoader();
     }
   });
+  tl.timeScale(2.2);
 
   tl
     .to(scene, {

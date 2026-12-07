@@ -536,40 +536,42 @@
 .featured-stack {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 8px 10px;
   margin-bottom: 24px;
 }
 
 .featured-stack span {
-  font-size: 0.72rem;
-  color: rgba(232, 224, 206, 0.65);
+  font-size: 0.75rem;
+  line-height: 1.25;
+  color: rgba(232, 224, 206, 0.72);
   background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  padding: 4px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 6px 12px;
   border-radius: 6px;
 }
 
 .featured-action-row {
   display: flex;
   align-items: center;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .btn-featured-view {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 12px 24px;
-  border-radius: 100px;
+  padding: 12px 20px;
+  min-height: 44px;
+  border-radius: 10px;
   background: rgba(200, 169, 110, 0.12);
   border: 1px solid rgba(200, 169, 110, 0.35);
   color: var(--cream);
   font-family: var(--sans);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  transition: all 0.3s ease;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
   pointer-events: auto;
 }
 
@@ -662,16 +664,16 @@
   align-items: center;
   gap: 8px;
   padding: 12px 20px;
-  border-radius: 100px;
+  min-height: 44px;
+  border-radius: 10px;
   border: 1px solid rgba(200, 169, 110, 0.4);
   background: rgba(200, 169, 110, 0.12);
   color: var(--gold);
   font-family: var(--sans);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  transition: all 0.3s ease;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
   text-decoration: none;
 }
 
@@ -727,14 +729,18 @@
 .other-projects-section .work-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
+  gap: 28px;
   margin-top: 24px;
 }
 
 .other-projects-section .work-card {
-  min-height: 340px;
-  border-radius: 20px;
+  min-height: 0;
+  padding: 8px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(232, 224, 206, 0.08);
   transform: none !important;
+  transition: border-color 0.45s cubic-bezier(0.32, 0.72, 0, 1), background-color 0.45s cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 #hero {
@@ -787,7 +793,9 @@
   width: 100%;
   aspect-ratio: 16 / 9.5;
   overflow: hidden;
+  border-radius: 14px;
   background: #090909;
+  border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .work-card img {
@@ -805,38 +813,53 @@
 
 .work-info {
   position: relative;
+  flex: 1;
+  margin-top: 8px;
+  border-radius: 14px;
   background:
-    linear-gradient(180deg, rgba(12, 12, 12, 0.94) 0%, rgba(12, 12, 12, 0.98) 100%);
+    linear-gradient(180deg, rgba(16, 16, 17, 0.96) 0%, rgba(11, 11, 12, 0.98) 100%);
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  padding: 14px 16px 12px;
+  padding: 18px 18px 16px;
   opacity: 1;
   transition: none;
-  transform: translateZ(0);
-  backface-visibility: hidden;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.06);
 }
 
-/* Title row with GitHub icon */
+/* Full-width Title row */
 .work-title-row {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.work-links {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid rgba(232, 224, 206, 0.07);
 }
 
 .work-github-link {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: rgba(255, 255, 255, 0.4);
-  font-size: 0.82rem;
-  transition: color 0.3s, border-color 0.3s, background 0.3s;
+  gap: 7px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(232, 224, 206, 0.85);
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  transition: color 0.3s cubic-bezier(0.32, 0.72, 0, 1), border-color 0.3s cubic-bezier(0.32, 0.72, 0, 1), background-color 0.3s cubic-bezier(0.32, 0.72, 0, 1);
   flex-shrink: 0;
 }
 
@@ -849,18 +872,18 @@
 .work-case-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
+  min-height: 40px;
   font-family: var(--sans);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
   color: var(--gold);
   background: rgba(200, 169, 110, 0.1);
   border: 1px solid rgba(200, 169, 110, 0.28);
-  padding: 4px 10px;
-  border-radius: 100px;
-  transition: all 0.25s ease;
+  padding: 8px 14px;
+  border-radius: 10px;
+  transition: background-color 0.3s cubic-bezier(0.32, 0.72, 0, 1), color 0.3s cubic-bezier(0.32, 0.72, 0, 1), border-color 0.3s cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 .work-card:hover .work-case-btn {
@@ -872,18 +895,18 @@
 .work-live-btn {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 4px 10px;
-  border-radius: 100px;
+  gap: 7px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 10px;
   border: 1px solid rgba(200, 169, 110, 0.35);
   background: rgba(200, 169, 110, 0.12);
   color: var(--gold);
   font-family: var(--sans);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  transition: all 0.25s ease;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: background-color 0.3s cubic-bezier(0.32, 0.72, 0, 1), color 0.3s cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 .work-live-btn:hover {
@@ -952,20 +975,20 @@
 
 .work-tags-row {
   display: flex;
-  gap: 6px;
-  margin-bottom: 10px;
+  gap: 8px;
+  margin-bottom: 14px;
   flex-wrap: wrap;
 }
 
 .work-tag {
   font-family: var(--sans);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  padding: 4px 12px;
-  border: 1px solid rgba(232, 224, 206, 0.35);
-  border-radius: 100px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  padding: 5px 10px;
+  border: 1px solid rgba(232, 224, 206, 0.22);
+  border-radius: 6px;
   color: rgba(232, 224, 206, 0.85);
 }
 
@@ -980,11 +1003,11 @@
 
 .work-sub {
   font-family: var(--sans);
-  font-size: 0.76rem;
-  color: rgba(232, 224, 206, 0.72);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  line-height: 1.4;
+  font-size: 0.8125rem;
+  color: rgba(232, 224, 206, 0.65);
+  letter-spacing: 0.02em;
+  line-height: 1.45;
+  margin-bottom: 16px;
 }
 
 .work-num {

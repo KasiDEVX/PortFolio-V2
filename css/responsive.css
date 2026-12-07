@@ -1,4 +1,4 @@
-﻿/* ── Responsive Architecture ── */
+/* ── Responsive Architecture ── */
 @media (max-width: 1024px) {
   .achievements-editorial-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -57,6 +57,272 @@
 
   .connect-pill {
     justify-content: center;
+    min-height: 44px;
+    padding: 10px 18px;
+    font-size: 0.875rem;
+  }
+}
+
+/* ── Mobile Typography, Touch Targets & Spacing (4px Scale) ── */
+@media (max-width: 768px) {
+  .projects-section,
+  .contact-section {
+    overflow-x: hidden;
+  }
+
+  .projects-content,
+  .about-editorial-section,
+  .certs-section,
+  .contact-section,
+  .contact-footer-bar {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .mobile-nav-link {
+    text-transform: none;
+    letter-spacing: 0.02em;
+    font-size: 1.0625rem;
+    min-height: 52px;
+    border-radius: 12px;
+  }
+
+  .mobile-nav-num {
+    font-size: 0.75rem;
+  }
+
+  /* Touch-friendly buttons & interactive pills (>= 44px height) */
+  .other-projects-section .work-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .other-projects-section .work-card {
+    padding: 8px;
+    border-radius: 20px;
+  }
+
+  .work-info {
+    padding: 16px;
+  }
+
+  .work-live-btn,
+  .work-case-btn,
+  .work-github-link {
+    min-height: 44px;
+    padding: 10px 16px;
+    font-size: 0.8125rem;
+  }
+
+  .featured-showcase {
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+
+  .featured-card {
+    padding: 16px;
+    border-radius: 18px;
+  }
+
+  .featured-card-inner {
+    gap: 16px;
+  }
+
+  .featured-visual-pane {
+    order: -1;
+  }
+
+  .featured-image-frame {
+    width: 100%;
+    height: 176px;
+    aspect-ratio: auto;
+    border-radius: 12px;
+  }
+
+  .featured-card-meta {
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .featured-cat {
+    display: none;
+  }
+
+  .featured-title {
+    font-size: clamp(1.45rem, 6.5vw, 1.85rem);
+    margin-bottom: 4px;
+  }
+
+  .featured-subtitle {
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    margin-bottom: 10px;
+  }
+
+  .featured-desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+
+  .featured-flow-pill,
+  .featured-highlights {
+    display: none;
+  }
+
+  .featured-stack {
+    flex-wrap: wrap;
+    overflow: visible;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+
+  .featured-stack span {
+    padding: 5px 10px;
+    font-size: 0.75rem;
+  }
+
+  .featured-stack span:nth-child(n+5) {
+    display: none;
+  }
+
+  .featured-action-row {
+    gap: 10px;
+  }
+
+  .btn-featured-view,
+  .featured-live-link {
+    min-height: 44px;
+    padding: 10px 14px;
+    font-size: 0.8125rem;
+    flex: 1 1 auto;
+    justify-content: center;
+    white-space: nowrap;
+  }
+
+  .featured-card-actions a,
+  .featured-card-actions button {
+    min-height: 44px;
+    padding: 10px 18px;
+    font-size: 0.875rem;
+  }
+
+  .connect-pill {
+    min-height: 44px;
+    padding: 10px 18px;
+    font-size: 0.875rem;
+  }
+
+  .contact-pill-btn {
+    min-height: 44px;
+    padding: 10px 16px;
+    font-size: 0.8125rem;
+  }
+
+  .btn-form-submit {
+    min-height: 48px;
+    padding: 14px 24px;
+    font-size: 0.9375rem;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .footer-squircle-btn {
+    width: 44px;
+    height: 44px;
+    font-size: 1rem;
+  }
+
+  .back-to-top {
+    width: 44px;
+    height: 44px;
+    bottom: 20px;
+    right: 16px;
+  }
+
+  .cert-zoom-pill {
+    min-height: 40px;
+    padding: 8px 16px;
+    font-size: 0.75rem;
+  }
+
+  .term-chip {
+    min-height: 36px;
+    padding: 8px 14px;
+    font-size: 0.75rem;
+  }
+
+  /* Readable mobile minimum font sizes (>= 12px for labels/badges, 15px for copy) */
+  .featured-tags span,
+  .about-editorial-section .section-label,
+  .about-portrait-caption .caption-role,
+  .about-meta-item .meta-label,
+  .section-label,
+  .projects-counter-badge,
+  .other-projects-count,
+  .featured-badge,
+  .flow-lead,
+  .work-tag,
+  .work-tags span,
+  .work-num,
+  .caption-name,
+  .caption-role,
+  .meta-label,
+  .chapter-tag,
+  .cap-num,
+  .ach-platform-badge,
+  .cert-primary-badge,
+  .cert-issuer,
+  .contact-info-label,
+  .form-card-status,
+  .form-group label,
+  .footer-status-pill,
+  .footer-meta-link {
+    font-size: 0.75rem;
+  }
+
+  .work-desc,
+  .about-bio-copy,
+  .contact-lead {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  .work-title,
+  .featured-card-title {
+    font-size: clamp(1.25rem, 5vw, 1.5rem);
+    line-height: 1.25;
+  }
+
+  .contact-heading {
+    font-size: clamp(2rem, 9vw, 2.75rem);
+    line-height: 1.08;
+  }
+
+  .featured-card,
+  .contact-form-card {
+    padding: 20px;
+    border-radius: 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .projects-content,
+  .about-editorial-section,
+  .certs-section,
+  .contact-section,
+  .contact-footer-bar {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .featured-card,
+  .contact-form-card {
+    padding: 16px;
   }
 }
 
