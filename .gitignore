@@ -34,6 +34,10 @@ dist/
 
 # ── Scratch / temp ────────────────────────────────
 scratch/
+docs/hero-performance.md
+media/hero-encoding-report.json
+scripts/encode-hero.cjs
+tests/
 *.tmp
 *.bak
 *.orig

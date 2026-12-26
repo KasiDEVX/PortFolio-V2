@@ -4,6 +4,79 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <noscript><style>#loader,#page-reveal{display:none!important}.hero-fade-up{opacity:1;animation:none}</style></noscript>
+
+  <!-- hero-assets-config:start -->
+  <script type="application/json" id="hero-assets-config">{"desktop":"media/hero-desktop.79f085d4f5898f92.mp4","mobile":"media/hero-mobile.a94bc01425b2dc1b.mp4","poster":"media/hero-poster.3c7e7156bef01947.webp","posterAvif":"media/hero-poster.cb8455ff0f122245.avif"}</script>
+  <!-- hero-assets-config:end -->
+  <!-- hero-poster-preload:start -->
+  <link rel="preload" as="image" href="media/hero-poster.cb8455ff0f122245.avif" fetchpriority="high" type="image/avif" data-hero-preload>
+  <!-- hero-poster-preload:end -->
+  <link rel="preload" as="image" href="images/cloud_left_cinematic.webp" fetchpriority="high" data-hero-preload>
+  <link rel="preload" as="image" href="images/cloud_right_cinematic.webp" fetchpriority="high" data-hero-preload>
+  <script>
+    (() => {
+      const config = JSON.parse(document.getElementById('hero-assets-config').textContent);
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData) return;
+      const video = document.createElement('video');
+      video.className = 'hero-video';
+      video.muted = video.defaultMuted = true;
+      video.autoplay = false;
+      video.loop = video.playsInline = true;
+      video.setAttribute('muted', '');
+      video.setAttribute('playsinline', '');
+      video.setAttribute('webkit-playsinline', '');
+      video.setAttribute('aria-hidden', 'true');
+      video.preload = 'metadata';
+      if (config.poster) video.poster = config.posterAvif || config.poster;
+      const source = matchMedia('(max-width: 768px)').matches ? config.mobile : config.desktop;
+      window.heroVideo = video;
+      const imagesReady = Array.from(document.querySelectorAll('link[data-hero-preload]'), (link) => new Promise((resolve) => {
+        const image = new Image();
+        image.onload = image.onerror = resolve;
+        image.src = link.href;
+      }));
+      let deadline;
+      Promise.race([
+        Promise.all(imagesReady),
+        new Promise((resolve) => { deadline = setTimeout(resolve, Math.max(0, 4000 - performance.now())); })
+      ]).then(() => {
+        clearTimeout(deadline);
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData) return;
+        video.src = source;
+        video.load();
+        window.dispatchEvent(new Event('hero:source-ready'));
+      });
+    })();
+  </script>
+  <script>
+    window.heroEntrance = (() => {
+      let finished = false;
+      let timer;
+      const apply = () => {
+        document.documentElement.classList.add('hero-entrance-complete');
+        document.body?.classList.add('loaded', 'effects-ready', 'hero-ready');
+        document.getElementById('loader')?.remove();
+        document.getElementById('page-reveal')?.remove();
+      };
+      const finish = () => {
+        apply();
+        if (finished) return;
+        finished = true;
+        clearTimeout(timer);
+        performance.mark('hero:loader-complete');
+        window.dispatchEvent(new Event('hero:entrance-complete'));
+      };
+      timer = setTimeout(finish, Math.max(0, 6000 - performance.now()));
+      document.addEventListener('DOMContentLoaded', () => {
+        if (finished) apply();
+        else if (matchMedia('(max-width: 768px), (prefers-reduced-motion: reduce)').matches ||
+          navigator.connection?.saveData || navigator.hardwareConcurrency <= 4 || navigator.deviceMemory <= 4) finish();
+      }, { once: true });
+      return { finish, get finished() { return finished; } };
+    })();
+  </script>
+  <script defer src="js/hero-media.js?v=a4e092fcde7c375b"></script>
 
   <!-- Google tag (gtag.js) — deferred until load so analytics never block FCP/LCP -->
   <script>
@@ -88,6 +161,8 @@
     html, body { margin: 0; padding: 0; background: #0d0d0d; color: #e8e0ce; overflow-x: hidden; }
     #loader { position: fixed; inset: 0; background: #0d0d0d; z-index: 10000; overflow: hidden; will-change: opacity, transform; }
     #loader.hide { opacity: 0; pointer-events: none; transform: translateZ(0); }
+    .hero-entrance-complete #loader, .hero-entrance-complete #page-reveal { display: none !important; }
+    @media (max-width: 768px), (prefers-reduced-motion: reduce) { #loader, #page-reveal { display: none !important; } }
     .loader-scene { position: relative; width: 100%; height: 100%; display: grid; place-items: center; isolation: isolate; background: radial-gradient(circle at 50% 38%, rgba(200, 169, 110, 0.1), rgba(13, 13, 13, 0) 42%); }
     .loader-logo { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
     .loader-word { font-family: system-ui, -apple-system, sans-serif; font-size: 32px; font-weight: 700; letter-spacing: 0.15em; color: #e8e0ce; text-transform: uppercase; }
@@ -98,7 +173,7 @@
   <noscript><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@1&family=DM+Sans:wght@400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"></noscript>
 
   <!-- Production Consolidated Stylesheet (single request, eliminates 10 render-blocking roundtrips) -->
-  <link rel="stylesheet" href="css/bundle.css?v=8">
+  <link rel="stylesheet" href="css/bundle.css?v=e11df37ba0f7b122">
 
   <!-- Asynchronous Non-Critical Stylesheets (Font Awesome & Decorative Web Fonts) -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'">
@@ -187,11 +262,10 @@
   <section id="hero" aria-label="Hero">
 
 
-    <video class="hero-video" autoplay muted loop playsinline webkit-playsinline preload="none" aria-hidden="true">
-      <source
-        data-src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260611_130946_e6793cc7-6b6f-4035-9852-44290b781ae6.mp4"
-        type="video/mp4">
-    </video>
+    <!-- hero-media-markup:start -->
+  <picture><source type="image/avif" srcset="media/hero-poster.cb8455ff0f122245.avif"><img class="hero-poster" src="media/hero-poster.3c7e7156bef01947.webp" alt="" width="1280" height="720" fetchpriority="high" decoding="async" aria-hidden="true"></picture>
+    <video class="hero-video" poster="media/hero-poster.cb8455ff0f122245.avif" autoplay muted loop playsinline webkit-playsinline preload="none" aria-hidden="true"></video>
+  <!-- hero-media-markup:end -->
 
 
     <div class="hero-overlay" aria-hidden="true"></div>
@@ -240,7 +314,7 @@
 
       <div class="cloud-wrapper cloud-right">
         <div class="cloud-mirror">
-          <img class="cloud-image" src="images/cloud_right_cinematic.webp" alt="" loading="eager" decoding="async" width="1024" height="1024" />
+          <img class="cloud-image" src="images/cloud_right_cinematic.webp" alt="" loading="eager" fetchpriority="high" decoding="async" width="1024" height="1024" />
         </div>
       </div>
     </div>
@@ -1558,15 +1632,15 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   
   <!-- Modular JS — load order matches original main.js top-to-bottom -->
-  <script defer src="js/globals.js?v=3"></script>
-  <script defer src="js/nav.js?v=2"></script>
-  <script defer src="js/modal.js"></script>
-  <script defer src="js/lightbox.js"></script>
-  <script defer src="js/contact.js?v=2"></script>
-  <script defer src="js/easter-egg.js"></script>
-  <script defer src="js/terminal.js"></script>
+  <script defer src="js/globals.js?v=aabfffb84520e84e"></script>
+  <script defer src="js/nav.js?v=dc2ac3c1bdfed14c"></script>
+  <script defer src="js/modal.js?v=3c2e9846f6bebe42"></script>
+  <script defer src="js/lightbox.js?v=1ea077c5d5dc6f5f"></script>
+  <script defer src="js/contact.js?v=4f6f7a01b16b7882"></script>
+  <script defer src="js/easter-egg.js?v=e514879872f05fc3"></script>
+  <script defer src="js/terminal.js?v=1675f2afbffc912e"></script>
   <!-- Noscript: show site content if JS is disabled -->
-  <noscript><style>#loader{display:none!important}body{visibility:visible!important}</style></noscript>
+  <noscript><style>#loader,#page-reveal{display:none!important}body{visibility:visible!important}.hero-fade-up{opacity:1;animation:none}</style></noscript>
 
 </body>
 

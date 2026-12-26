@@ -4,6 +4,9 @@
   "description": "Kasi Vishwanathan — Portfolio 2026",
   "scripts": {
     "build": "node build-css.js",
+    "test": "node --test tests/*.test.js",
+    "test:hero": "node tests/hero-loading.browser.cjs",
+    "media:hero": "node scripts/encode-hero.cjs",
     "watch": "node build-css.js --watch"
   },
   "author": "Kasi Vishwanathan",
